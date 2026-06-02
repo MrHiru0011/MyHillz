@@ -8,7 +8,6 @@ import {
 } from 'lucide-react';
 import { soalList, categories, getSoalByCategory } from '@/data/soalData';
 import type { Soal } from '@/data/soalData';
-import { playClick, playSelect, playCorrect, playWrong, playStartQuiz, playFinish, playTimeout } from '@/utils/sounds';
 
 function shuffleArray<T>(arr: T[]): T[] {
   const a = [...arr];
