@@ -106,7 +106,7 @@ export default function Home() {
 
         {/* Floating badges */}
         <motion.div
-          className="absolute top-24 left-6 lg:left-24 glass rounded-2xl px-4 py-3 flex items-center gap-3 shadow-floating"
+          className="absolute top-24 left-6 lg:left-24 glass rounded-2xl px-4 py-3 hidden sm:flex items-center gap-3 shadow-floating"
           animate={{ y: [0, -10, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
         >
@@ -117,7 +117,7 @@ export default function Home() {
         </motion.div>
 
         <motion.div
-          className="absolute top-36 right-6 lg:right-24 glass rounded-2xl px-4 py-3 flex items-center gap-3 shadow-floating"
+          className="absolute top-36 right-6 lg:right-24 glass rounded-2xl px-4 py-3 hidden sm:flex items-center gap-3 shadow-floating"
           animate={{ y: [0, -10, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
         >
@@ -128,7 +128,7 @@ export default function Home() {
         </motion.div>
 
         <motion.div
-          className="absolute bottom-40 left-8 lg:left-32 glass rounded-2xl px-4 py-3 flex items-center gap-3 shadow-floating"
+          className="absolute bottom-40 left-8 lg:left-32 glass rounded-2xl px-4 py-3 hidden sm:flex items-center gap-3 shadow-floating"
           animate={{ y: [0, -10, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1.6 }}
         >

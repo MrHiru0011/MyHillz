@@ -405,13 +405,14 @@ export default function Latihan() {
           </div>
 
           {/* Footer */}
-          <div className="px-6 py-4 border-t border-white/8 flex items-center justify-between shrink-0">
+          <div className="px-4 sm:px-6 py-3.5 border-t border-white/8 flex items-center justify-between gap-2 shrink-0">
             <button
               onClick={() => { playClick(); setCurrentIndex(i => Math.max(0, i - 1)); }}
               disabled={currentIndex === 0}
-              className="flex items-center gap-1.5 px-4 py-2.5 glass border border-white/10 rounded-xl text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+              className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2.5 glass border border-white/10 rounded-xl text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
             >
-              <ChevronLeft className="w-4 h-4" /> Sebelumnya
+              <ChevronLeft className="w-4 h-4 shrink-0" />
+              <span className="hidden sm:inline">Sebelumnya</span>
             </button>
 
             <button
@@ -423,29 +424,31 @@ export default function Latihan() {
                     : [...prev, currentSoal.id]
                 );
               }}
-              className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
                 flagged.includes(currentSoal.id)
                   ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
                   : 'text-white/40 hover:text-amber-400 hover:bg-amber-500/10'
               }`}
             >
-              <Flag className={`w-4 h-4 ${flagged.includes(currentSoal.id) ? 'fill-amber-400' : ''}`} />
-              Ragu
+              <Flag className={`w-4 h-4 shrink-0 ${flagged.includes(currentSoal.id) ? 'fill-amber-400' : ''}`} />
+              <span className="hidden xs:inline">Ragu</span>
             </button>
 
             {currentIndex < quizSoal.length - 1 ? (
               <button
                 onClick={() => { playClick(); setCurrentIndex(i => i + 1); }}
-                className="flex items-center gap-1.5 px-5 py-2.5 bg-gradient-violet-cyan text-white rounded-xl text-sm font-semibold hover:shadow-glow-primary hover:-translate-y-0.5 transition-all duration-200"
+                className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-5 py-2.5 bg-gradient-violet-cyan text-white rounded-xl text-sm font-semibold hover:shadow-glow-primary hover:-translate-y-0.5 transition-all duration-200"
               >
-                Selanjutnya <ChevronRight className="w-4 h-4" />
+                <span className="hidden sm:inline">Selanjutnya</span>
+                <ChevronRight className="w-4 h-4 shrink-0" />
               </button>
             ) : (
               <button
                 onClick={() => finishQuiz(false)}
-                className="flex items-center gap-1.5 px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl text-sm font-semibold hover:shadow-glow-success hover:-translate-y-0.5 transition-all duration-200"
+                className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl text-sm font-semibold hover:shadow-glow-success hover:-translate-y-0.5 transition-all duration-200"
               >
-                Selesai <CheckCircle className="w-4 h-4" />
+                <span className="hidden sm:inline">Selesai</span>
+                <CheckCircle className="w-4 h-4 shrink-0" />
               </button>
             )}
           </div>
@@ -494,55 +497,62 @@ export default function Latihan() {
 
       {/* Filter Bar */}
       <section className="sticky top-16 z-40 bg-[#0D0A1E]/90 backdrop-blur-xl border-b border-white/8 px-4 sm:px-6 py-3.5">
-        <div className="max-w-6xl mx-auto flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 min-w-[180px] max-w-xs">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
-            <input
-              type="text"
-              placeholder="Cari soal..."
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2.5 bg-white/6 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-violet-500/50 transition-all"
-            />
+        <div className="max-w-6xl mx-auto space-y-2.5">
+          {/* Row 1: Search + Start Quiz */}
+          <div className="flex items-center gap-2.5">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+              <input
+                type="text"
+                placeholder="Cari soal..."
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-4 py-2.5 bg-white/6 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-violet-500/50 transition-all"
+              />
+            </div>
+            <button
+              onClick={() => { if (filteredSoal.length > 0) startQuiz(filteredSoal); }}
+              disabled={filteredSoal.length === 0}
+              className="shrink-0 px-4 sm:px-5 py-2.5 bg-gradient-violet-cyan text-white font-semibold rounded-xl hover:shadow-glow-primary hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed text-sm whitespace-nowrap"
+            >
+              <Zap className="w-4 h-4 fill-white shrink-0" />
+              <span className="hidden xs:inline">Mulai Quiz </span>
+              <span>({Math.min(filteredSoal.length, 20)})</span>
+            </button>
           </div>
+          {/* Row 2: Filters */}
+          <div className="flex items-center gap-2 flex-wrap">
+            <select
+              value={activeCategory}
+              onChange={e => { playClick(); setActiveCategory(e.target.value); }}
+              className="flex-1 min-w-0 px-3 py-2 bg-white/6 border border-white/10 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-all"
+            >
+              {categories.map(c => <option key={c} value={c} className="bg-[#1A0A3D] text-white">{c}</option>)}
+            </select>
 
-          <select
-            value={activeCategory}
-            onChange={e => { playClick(); setActiveCategory(e.target.value); }}
-            className="px-3 py-2.5 bg-white/6 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-all"
-          >
-            {categories.map(c => <option key={c} value={c} className="bg-[#1A0A3D] text-white">{c}</option>)}
-          </select>
+            <select
+              value={difficultyFilter}
+              onChange={e => { playClick(); setDifficultyFilter(e.target.value); }}
+              className="px-3 py-2 bg-white/6 border border-white/10 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-all"
+            >
+              <option value="Semua" className="bg-[#1A0A3D]">Semua Level</option>
+              <option value="Mudah" className="bg-[#1A0A3D]">Mudah</option>
+              <option value="Sedang" className="bg-[#1A0A3D]">Sedang</option>
+              <option value="Sulit" className="bg-[#1A0A3D]">Sulit</option>
+            </select>
 
-          <select
-            value={difficultyFilter}
-            onChange={e => { playClick(); setDifficultyFilter(e.target.value); }}
-            className="px-3 py-2.5 bg-white/6 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-all"
-          >
-            <option value="Semua" className="bg-[#1A0A3D]">Semua Level</option>
-            <option value="Mudah" className="bg-[#1A0A3D]">Mudah</option>
-            <option value="Sedang" className="bg-[#1A0A3D]">Sedang</option>
-            <option value="Sulit" className="bg-[#1A0A3D]">Sulit</option>
-          </select>
-
-          <button
-            onClick={() => { playClick(); setFavoritesOnly(!favoritesOnly); }}
-            className={`flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
-              favoritesOnly
-                ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
-                : 'bg-white/6 text-white/60 border border-white/10 hover:text-white hover:border-white/20'
-            }`}
-          >
-            <Star className={`w-4 h-4 ${favoritesOnly ? 'fill-amber-400' : ''}`} /> Favorit
-          </button>
-
-          <button
-            onClick={() => { if (filteredSoal.length > 0) startQuiz(filteredSoal); }}
-            disabled={filteredSoal.length === 0}
-            className="ml-auto px-5 py-2.5 bg-gradient-violet-cyan text-white font-semibold rounded-xl hover:shadow-glow-primary hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <Zap className="w-4 h-4 fill-white" /> Mulai Quiz ({Math.min(filteredSoal.length, 20)})
-          </button>
+            <button
+              onClick={() => { playClick(); setFavoritesOnly(!favoritesOnly); }}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all shrink-0 ${
+                favoritesOnly
+                  ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+                  : 'bg-white/6 text-white/60 border border-white/10 hover:text-white hover:border-white/20'
+              }`}
+            >
+              <Star className={`w-4 h-4 ${favoritesOnly ? 'fill-amber-400' : ''}`} />
+              <span className="hidden sm:inline">Favorit</span>
+            </button>
+          </div>
         </div>
       </section>
 
