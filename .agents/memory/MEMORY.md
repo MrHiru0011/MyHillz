@@ -1,0 +1,1 @@
+- [Psikotes Hillz design system](design-system.md) — dark violet/purple hero + light content sections; vite runs on port 5000 with host 0.0.0.0
